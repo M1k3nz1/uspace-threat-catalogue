@@ -1,6 +1,6 @@
-You are an expert in unmanned-aircraft (UAS) and U-Space cybersecurity and aviation safety. U-Space is the European framework for managing unmanned aircraft in low-altitude airspace; its services are delivered by a federation of service providers across four architectural layers (governance and strategic, service, data and information, infrastructure and physical).
+You are an expert in unmanned-aircraft (UAS) and U-space cybersecurity and aviation safety. U-space is the European framework for managing unmanned aircraft in low-altitude airspace; its services are delivered by a federation of service providers across four architectural layers (governance and strategic, service, data and information, infrastructure and physical).
 
-Task: rate each of the 21 threat entries below with the DREAD-S rubric. Rate the threat described by each entry (the attack on that asset), using only the text given and your own expert knowledge. Use whole numbers.
+Task: rate each of the 52 threat entries below with the DREAD-S rubric. Rate the threat described by each entry (the attack on that asset), using only the text given and your own expert knowledge. Several entries may concern the same asset with different attacks; rate each entry on its own text. Use whole numbers.
 
 Rating scales
 - D, Damage potential: how severe is the damage if the attack succeeds? 1 = negligible ... 10 = catastrophic.
@@ -12,153 +12,370 @@ Rating scales
 
 Be discriminating: use the full range where warranted and do not give every entry similar ratings.
 
-Output format: reply with ONLY a JSON array of 21 objects, one per entry, in the order given, each exactly of the form {"id":"...","D":n,"R":n,"E":n,"A":n,"D2":n,"S":n,"rationale":"one short sentence"}. No other text.
+Output format: reply with ONLY a JSON array of 52 objects, one per entry, in the order given, each exactly of the form {"id":"...","D":n,"R":n,"E":n,"A":n,"D2":n,"S":n,"rationale":"one short sentence"}. No other text.
 
 === ENTRIES ===
 
---- SVC-03 | Service Layer ---
-Asset: Flight Authorization / U-Plan Service
-Attack types: Elevation of Privilege, Token Bypass
-Attack vectors: JWT None Algorithm attack; OAuth scope escalation; authorisation policy manipulation
-Vulnerabilities: JWT None Algorithm vulnerability; improper OAuth 2.0 client credential handling; weak access control
-Threat scenario: JWT None Algorithm attack bypasses signature verification; unrestricted flight authorisation granted to unauthorised operator
-
---- INF-01 | Infrastructure and Physical Layer ---
-Asset: GNSS / Navigation Sources
-Attack types: Spoofing, Jamming
-Attack vectors: External RF spoofing, signal interference
-Vulnerabilities: No cryptographic authentication; single-source GNSS dependency
-Threat scenario: GPS spoofing causes UAS deviation into restricted airspace; GNSS jamming causes complete loss of positioning
-
---- DAT-06 | Data and Information Layer ---
-Asset: Database Server
-Attack types: Tampering, SQL Injection
-Attack vectors: SQL injection; unpatched software exploitation; unauthorised DB access
-Vulnerabilities: Unpatched software; insufficient input sanitisation; absent DB hardening
-Threat scenario: SQL injection on USSP database results in mass flight plan record exfiltration and corruption
-
---- DAT-03 | Data and Information Layer ---
-Asset: Traffic Data & Weather Services
-Attack types: Spoofing, Feed Manipulation
-Attack vectors: Third-party weather feed manipulation; fake meteorological data injection
-Vulnerabilities: Unverified third-party sources; no data provenance controls
-Threat scenario: Fake weather data creates unsafe routing; traffic feed compromised causing conflict between UAS
-
---- SVC-01 | Service Layer ---
-Asset: Registration & Electronic ID (EID)
-Attack types: Identity Spoofing
-Attack vectors: Fake identity submission; stolen credentials; weak identity proofing
-Vulnerabilities: Weak identity proofing; absent multi-factor authentication; no real-time validation
-Threat scenario: Fake pilot identity registered; stolen operator credentials used to authorise flights illegally
-
---- INF-02 | Infrastructure and Physical Layer ---
-Asset: Communication Networks (C2/VHF/CNSS)
-Attack types: Denial of Service, Tampering, MITM
-Attack vectors: RF jamming, MITM, protocol abuse, C2 link flooding
-Vulnerabilities: Lack of encryption/authentication; legacy protocols; no C2 redundancy
-Threat scenario: C2 link jammed during BVLOS flight; drone enters fail-safe and crashes; MAVLink traffic intercepted
-
---- DAT-04 | Data and Information Layer ---
-Asset: Logs & Audit Trails
-Attack types: Repudiation, Log Tampering
-Attack vectors: Log overwriting; SIEM manipulation; WORM integrity bypass
-Vulnerabilities: No log immutability; absent WORM controls; weak SIEM access controls
-Threat scenario: Attack logs tampered to conceal GNSS spoofing incident; full audit trail deleted post-attack
-
---- GOV-01 | Governance and Strategic Layer ---
-Asset: Competent Authority Systems
-Attack types: Repudiation, Accountability Failure
-Attack vectors: Lost accountability records; audit log manipulation; oversight evasion
-Vulnerabilities: Weak auditing mechanisms; absent enforcement logging; no tamper-proof records
-Threat scenario: Competent authority audit logs tampered; USSP violations go undetected and unpunished by regulator
-
---- INF-03 | Infrastructure and Physical Layer ---
-Asset: UAS / Drone Hardware
-Attack types: Tampering, Firmware Injection
-Attack vectors: Physical access; exposed debug ports (UART/JTAG); software update hijack
-Vulnerabilities: Unprotected firmware; unsigned updates; exposed debug interfaces
-Threat scenario: Backdoored flight controller installed at production; firmware update delivers malware to PX4
-
---- SVC-02 | Service Layer ---
-Asset: Tracking & Monitoring Service
-Attack types: Telemetry Injection, Tampering
-Attack vectors: False telemetry injection; GNSS replay into tracking system
-Vulnerabilities: No telemetry input validation; absent anomaly detection; trusts GNSS blindly
-Threat scenario: Fake GPS position injected into tracking system; phantom aircraft appear; real conflicts go undetected
-
---- INF-07 | Infrastructure and Physical Layer ---
-Asset: Supply Chain & Maintenance
-Attack types: Tampering, Spoofing
-Attack vectors: Component substitution; vendor compromise; code signing bypass
-Vulnerabilities: Weak vendor controls; no hardware code signing; no SBOM verification
-Threat scenario: Backdoored firmware distributed via trusted vendor; COTS component compromise affects all deployed UAS
-
---- DAT-02 | Data and Information Layer ---
-Asset: CIS / Single Source of Truth (SSOT)
-Attack types: Tampering, Data Poisoning
-Attack vectors: Malicious data input; telemetry poisoning; SSOT write injection
-Vulnerabilities: No input validation; absent data integrity verification; single point of failure
-Threat scenario: Poisoned telemetry propagates through SSOT to all dependent U-Space services simultaneously
-
---- INF-06 | Infrastructure and Physical Layer ---
-Asset: Vertiports & Ground Facilities
-Attack types: Physical Sabotage, Unauthorized Access
-Attack vectors: Tailgating; social engineering; physical terminal compromise
-Vulnerabilities: Weak physical access controls; unprotected POS and control terminals
-Threat scenario: Critical vertiport control panel sabotaged; UAM landing zone physically compromised
-
---- INF-05 | Infrastructure and Physical Layer ---
+--- INF-05-T | Infrastructure and Physical Layer ---
 Asset: Sensors & Ground Stations
-Attack types: Spoofing, Tampering
-Attack vectors: Sensor signal injection; data link interference; IMU manipulation
-Vulnerabilities: No sensor fusion validation; lack of cross-sensor verification
-Threat scenario: Fake altitude broadcasts cause incorrect flight decisions; IMU manipulation causes crashes (Asghari et al.)
+Attack types: Tampering, Calibration Manipulation
+Attack vectors: Altered IMU or altimeter calibration; changed sensor-fusion configuration; reading drift
+Vulnerabilities: No sensor fusion validation; unprotected calibration data; lack of cross-sensor verification
+Threat scenario: IMU or altimeter calibration, or the sensor-fusion configuration, is altered so that readings drift.
 
---- INF-04 | Infrastructure and Physical Layer ---
-Asset: Power & Infrastructure
-Attack types: Denial of Service
-Attack vectors: Power interruption; battery depletion attack; BMS manipulation
-Vulnerabilities: No power redundancy; unsecured Battery Management System (BMS)
-Threat scenario: Power outage at ground station causes complete operational shutdown; BMS manipulation depletes battery mid-flight
+--- INF-07-S | Infrastructure and Physical Layer ---
+Asset: Supply Chain & Maintenance
+Attack types: Spoofing, Fake Update Server
+Attack vectors: Fake vendor update server; forged code signature; modified firmware package
+Vulnerabilities: Unverified update channel; weak code signature validation; no SBOM verification
+Threat scenario: A fake vendor update server or forged code signature delivers a modified firmware package.
 
---- DAT-05 | Data and Information Layer ---
+--- SVC-04-D | Service Layer ---
+Asset: API Gateway (Service Layer)
+Attack types: Denial of Service, Rate Abuse
+Attack vectors: API endpoint flooding; DDoS; malformed request injection
+Vulnerabilities: No rate limiting; absent DDoS mitigation; single API gateway point of failure
+Threat scenario: API flood disrupts all U-space services; flight authorisations unavailable for entire volume
+
+--- DAT-05-S | Data and Information Layer ---
 Asset: Data Layer API Gateway
 Attack types: Spoofing, Information Disclosure
 Attack vectors: API key leakage; credential stuffing; mass query abuse
 Vulnerabilities: Weak authentication; absent rate limiting; API key management failure
 Threat scenario: Stolen API key used for mass queries; sensitive flight plan data exfiltrated in bulk
 
---- DAT-01 | Data and Information Layer ---
+--- GOV-02-R | Governance and Strategic Layer ---
+Asset: Regulatory Framework / Legal Instrument
+Attack types: Repudiation, Accountability Gap
+Attack vectors: Denial of responsibility after an incident; reliance on legal duties that are not assigned
+Vulnerabilities: Legal text without assigned security accountability; unclear USSP and authority responsibilities
+Threat scenario: A USSP or authority disclaims accountability for a security failure because the legal text does not assign it.
+
+--- INF-01-S | Infrastructure and Physical Layer ---
+Asset: GNSS / Navigation Sources
+Attack types: Spoofing, Jamming
+Attack vectors: External RF spoofing, signal interference
+Vulnerabilities: No cryptographic authentication; single-source GNSS dependency
+Threat scenario: GPS spoofing causes UAS deviation into restricted airspace; GNSS jamming causes complete loss of positioning
+
+--- DAT-05-I | Data and Information Layer ---
+Asset: Data Layer API Gateway
+Attack types: Information Disclosure, Broken Access Control
+Attack vectors: Cross-operator reads through object-level authorisation bypass; flight plan enumeration
+Vulnerabilities: Missing object-level authorisation; weak tenant isolation; insecure API design
+Threat scenario: An access-control flaw in the data gateway lets one operator read other operators' flight plans.
+
+--- GOV-03-I | Governance and Strategic Layer ---
+Asset: Strategic Planning & Decision Systems
+Attack types: Information Disclosure, Espionage
+Attack vectors: Leaked risk assessment data; insider exfiltration; strategic document compromise
+Vulnerabilities: Insufficient access controls; weak document classification; insider threat vectors
+Threat scenario: Strategic U-space deployment plan leaked; risk register and threat catalogue exfiltrated by adversary
+
+--- INF-06-E | Infrastructure and Physical Layer ---
+Asset: Vertiports & Ground Facilities
+Attack types: Elevation of Privilege, Physical Intrusion
+Attack vectors: Tailgating into the facility; shared terminal; administrator rights on control systems
+Vulnerabilities: Weak physical access controls; shared or unlocked terminals; no privilege separation
+Threat scenario: After tailgating into a facility, an attacker uses a shared terminal to gain administrator rights on vertiport control systems.
+
+--- GOV-01-T | Governance and Strategic Layer ---
+Asset: Competent Authority Systems
+Attack types: Tampering, Insider Abuse
+Attack vectors: Compromised administrator account; insider edit of enforcement records; certification status manipulation
+Vulnerabilities: Weak privileged-access control; no tamper-evident record keeping; insufficient separation of duties
+Threat scenario: Enforcement records or certification status in the authority's regulatory systems are altered by a compromised account or an insider.
+
+--- INF-02-S | Infrastructure and Physical Layer ---
+Asset: Communication Networks (C2/VHF/CNS)
+Attack types: Spoofing, Command Forgery
+Attack vectors: Forged MAVLink or C2 messages; impersonation of the ground station
+Vulnerabilities: Protocol without authentication; no message signing; legacy protocols
+Threat scenario: MAVLink or C2 messages are forged because the protocol has no authentication, so an attacker issues commands as the ground station.
+
+--- INF-03-D | Infrastructure and Physical Layer ---
+Asset: UAS / Drone Hardware
+Attack types: Denial of Service, Malformed Input
+Attack vectors: Malformed message or packet; kill command; autopilot crash
+Vulnerabilities: Insufficient input validation; unauthenticated kill or fail-safe command; no firmware fault isolation
+Threat scenario: Malformed input or a kill command crashes the autopilot firmware or cuts the motors.
+
+--- GOV-02-T | Governance and Strategic Layer ---
+Asset: Regulatory Framework / Legal Instrument
+Attack types: Tampering, Policy Exploitation
+Attack vectors: Regulatory loophole exploitation; deliberate compliance ambiguity abuse
+Vulnerabilities: Outdated or ambiguous legislation; absent enforcement mechanisms; implementation gaps
+Threat scenario: Regulatory ambiguities exploited to operate USSP without required cybersecurity management system
+
+--- DAT-06-I | Data and Information Layer ---
+Asset: Database Server
+Attack types: Information Disclosure, Excess Privilege
+Attack vectors: Exposed database backup; over-privileged account abuse; bulk record export
+Vulnerabilities: Unencrypted backups; excessive database privileges; weak credential hygiene
+Threat scenario: A database backup or an over-privileged account exposes mass flight-plan and operator records.
+
+--- DAT-03-I | Data and Information Layer ---
+Asset: Traffic Data & Weather Services (WIS)
+Attack types: Information Disclosure, Metadata Exposure
+Attack vectors: Provider-side observation of queries; inference of flight intentions from queried areas
+Vulnerabilities: Third-party visibility of query metadata; no query privacy controls; weak provider agreements
+Threat scenario: A third-party weather or traffic provider can see which operators query which areas, revealing flight intentions.
+
+--- INF-02-E | Infrastructure and Physical Layer ---
+Asset: Communication Networks (C2/VHF/CNS)
+Attack types: Elevation of Privilege, Legacy Protocol Abuse
+Attack vectors: Privileged control commands; disabling the fail-safe; parameter changes
+Vulnerabilities: No command authorisation levels; legacy protocols; unprotected parameters
+Threat scenario: A legacy protocol weakness gives an attacker privileged control commands, for example disabling the fail-safe or changing parameters.
+
+--- SVC-01-R | Service Layer ---
+Asset: Network Identification Service (NIS)
+Attack types: Repudiation, Transaction Denial
+Attack vectors: Denial of registration changes or flight requests; unsigned transactions
+Vulnerabilities: No digital signatures on transactions; weak transaction logging
+Threat scenario: An operator denies a registration change or flight request; transactions are not signed, so the registry cannot prove who acted.
+
+--- DAT-03-S | Data and Information Layer ---
+Asset: Traffic Data & Weather Services (WIS)
+Attack types: Spoofing, Feed Manipulation
+Attack vectors: Third-party weather feed manipulation; fake meteorological data injection
+Vulnerabilities: Unverified third-party sources; no data provenance controls
+Threat scenario: Fake weather data creates unsafe routing; traffic feed compromised causing conflict between UAS
+
+--- INF-02-T | Infrastructure and Physical Layer ---
+Asset: Communication Networks (C2/VHF/CNS)
+Attack types: Tampering, MITM
+Attack vectors: Alteration of waypoints or commands on the C2 link
+Vulnerabilities: Unencrypted C2 link; no message integrity; weak link authentication
+Threat scenario: A man-in-the-middle alters waypoints or commands on an unencrypted C2 link.
+
+--- GOV-01-R | Governance and Strategic Layer ---
+Asset: Competent Authority Systems
+Attack types: Repudiation, Accountability Failure
+Attack vectors: Lost accountability records; audit log manipulation; oversight evasion
+Vulnerabilities: Weak auditing mechanisms; absent enforcement logging; no tamper-proof records
+Threat scenario: Competent authority audit logs tampered; USSP violations go undetected and unpunished by regulator
+
+--- INF-05-I | Infrastructure and Physical Layer ---
+Asset: Sensors & Ground Stations
+Attack types: Information Disclosure, Eavesdropping
+Attack vectors: Interception of sensor and position data on data links
+Vulnerabilities: Unencrypted data links; no link-layer protection
+Threat scenario: Unencrypted data links let an eavesdropper read sensor and position data.
+
+--- INF-06-T | Infrastructure and Physical Layer ---
+Asset: Vertiports & Ground Facilities
+Attack types: Physical Sabotage, Unauthorized Access
+Attack vectors: Tailgating; social engineering; physical terminal compromise
+Vulnerabilities: Weak physical access controls; unprotected POS and control terminals
+Threat scenario: Critical vertiport control panel sabotaged; UAM landing zone physically compromised
+
+--- INF-07-T | Infrastructure and Physical Layer ---
+Asset: Supply Chain & Maintenance
+Attack types: Tampering, Spoofing
+Attack vectors: Component substitution; vendor compromise; code signing bypass
+Vulnerabilities: Weak vendor controls; no hardware code signing; no SBOM verification
+Threat scenario: Backdoored firmware distributed via trusted vendor; COTS component compromise affects all deployed UAS
+
+--- DAT-05-D | Data and Information Layer ---
+Asset: Data Layer API Gateway
+Attack types: Denial of Service, Resource Exhaustion
+Attack vectors: Request flooding; expensive query abuse
+Vulnerabilities: No rate limiting; absent query cost limits; single gateway point of failure
+Threat scenario: Flooding or expensive queries exhaust the data gateway because there is no rate limiting.
+
+--- SVC-04-T | Service Layer ---
+Asset: API Gateway (Service Layer)
+Attack types: Tampering, Request Manipulation
+Attack vectors: Altered requests or responses at the gateway; changed routing or rate-limit configuration
+Vulnerabilities: Weak gateway configuration management; insufficient message integrity; over-privileged gateway administration
+Threat scenario: Requests or responses passing the gateway are altered, or its routing and rate-limit settings are changed, so services receive manipulated input.
+
+--- SVC-03-T | Service Layer ---
+Asset: Flight Authorisation Service (FAS)
+Attack types: Tampering, Policy Manipulation
+Attack vectors: Post-approval modification of a flight plan; authorisation policy alteration
+Vulnerabilities: No integrity protection of approved plans; weak change control on policies
+Threat scenario: An approved flight plan or the authorisation policy is modified after approval, so the flight differs from what was authorised.
+
+--- SVC-02-S | Service Layer ---
+Asset: Traffic Information Service (TIS)
+Attack types: Spoofing, Source Impersonation
+Attack vectors: Rogue feeder; forged Remote ID or ADS-B style broadcasts; track injection under another identity
+Vulnerabilities: No feeder authentication; unauthenticated broadcast formats; absent cross-source validation
+Threat scenario: A rogue feeder impersonates a trusted tracking source (Remote ID or ADS-B style broadcast) and injects tracks under another identity.
+
+--- INF-04-D | Infrastructure and Physical Layer ---
+Asset: Power & Infrastructure
+Attack types: Denial of Service
+Attack vectors: Power interruption; battery depletion attack; BMS manipulation
+Vulnerabilities: No power redundancy; unsecured Battery Management System (BMS)
+Threat scenario: Power outage at ground station causes complete operational shutdown; BMS manipulation depletes battery mid-flight
+
+--- GOV-03-R | Governance and Strategic Layer ---
+Asset: Strategic Planning & Decision Systems
+Attack types: Repudiation, Unattributable Decisions
+Attack vectors: Unrecorded risk acceptance; undocumented planning approvals
+Vulnerabilities: No decision-record requirement; absent sign-off trail
+Threat scenario: A risk acceptance or planning decision cannot be attributed to a responsible person because approvals are not recorded.
+
+--- DAT-06-T | Data and Information Layer ---
+Asset: Database Server
+Attack types: Tampering, SQL Injection
+Attack vectors: SQL injection; unpatched software exploitation; unauthorised DB access
+Vulnerabilities: Unpatched software; insufficient input sanitisation; absent DB hardening
+Threat scenario: SQL injection on USSP database results in mass flight plan record exfiltration and corruption
+
+--- INF-03-T | Infrastructure and Physical Layer ---
+Asset: UAS / Drone Hardware
+Attack types: Tampering, Firmware Injection
+Attack vectors: Physical access; exposed debug ports (UART/JTAG); software update hijack
+Vulnerabilities: Unprotected firmware; unsigned updates; exposed debug interfaces
+Threat scenario: Backdoored flight controller installed at production; firmware update delivers malware to PX4
+
+--- SVC-03-E | Service Layer ---
+Asset: Flight Authorisation Service (FAS)
+Attack types: Elevation of Privilege, Token Bypass
+Attack vectors: JWT None Algorithm attack; OAuth scope escalation; authorisation policy manipulation
+Vulnerabilities: JWT None Algorithm vulnerability; improper OAuth 2.0 client credential handling; weak access control
+Threat scenario: JWT None Algorithm attack bypasses signature verification; unrestricted flight authorisation granted to unauthorised operator
+
+--- DAT-04-T | Data and Information Layer ---
+Asset: Logs & Audit Trails
+Attack types: Tampering, Log Entry Alteration
+Attack vectors: Editing of existing audit entries; falsified evidence; framing another operator
+Vulnerabilities: No log immutability or hash chaining; weak write controls; no integrity verification
+Threat scenario: Existing audit entries are edited rather than deleted, falsifying evidence or implicating another operator.
+
+--- INF-04-T | Infrastructure and Physical Layer ---
+Asset: Power & Infrastructure
+Attack types: Tampering, Configuration Manipulation
+Attack vectors: Altered charger, UPS or BMS settings; latent failure
+Vulnerabilities: Unsecured BMS and charger configuration; no change monitoring; no power redundancy
+Threat scenario: Charger, UPS or battery-management settings are changed so that the ground station or batteries fail later.
+
+--- INF-07-E | Infrastructure and Physical Layer ---
+Asset: Supply Chain & Maintenance
+Attack types: Elevation of Privilege, Hard-coded Credentials
+Attack vectors: Supply-chain backdoor; hard-coded credentials; privileged access
+Vulnerabilities: Weak vendor controls; hard-coded credentials; no hardware code signing
+Threat scenario: A supply-chain backdoor grants privileged access through hard-coded credentials.
+
+--- INF-01-T | Infrastructure and Physical Layer ---
+Asset: GNSS / Navigation Sources
+Attack types: Tampering, Signal Replay
+Attack vectors: Altered navigation data; receiver configuration change; delayed signal replay
+Vulnerabilities: No navigation message authentication; unprotected receiver configuration; single-source GNSS dependency
+Threat scenario: GNSS navigation data or a receiver's configuration is altered, or signals are replayed with a delay, shifting the computed position.
+
+--- DAT-01-S | Data and Information Layer ---
+Asset: Geo-Awareness Database
+Attack types: Spoofing, Feed Source Impersonation
+Attack vectors: Forged feed identity; false zone update submission
+Vulnerabilities: No feed source authentication; absent update integrity checks; unverified data sources
+Threat scenario: A forged feed source identity is accepted by the geo-awareness database, which then takes false zone updates.
+
+--- SVC-01-S | Service Layer ---
+Asset: Network Identification Service (NIS)
+Attack types: Identity Spoofing
+Attack vectors: Fake identity submission; stolen credentials; weak identity proofing
+Vulnerabilities: Weak identity proofing; absent multi-factor authentication; no real-time validation
+Threat scenario: Fake pilot identity registered; stolen operator credentials used to authorise flights illegally
+
+--- DAT-02-T | Data and Information Layer ---
+Asset: CIS / Single Source of Truth (SSOT)
+Attack types: Tampering, Data Poisoning
+Attack vectors: Malicious data input; telemetry poisoning; SSOT write injection
+Vulnerabilities: No input validation; absent data integrity verification; single point of failure
+Threat scenario: Poisoned telemetry propagates through SSOT to all dependent U-space services simultaneously
+
+--- DAT-04-R | Data and Information Layer ---
+Asset: Logs & Audit Trails
+Attack types: Repudiation, Log Tampering
+Attack vectors: Log overwriting; SIEM manipulation; WORM integrity bypass
+Vulnerabilities: No log immutability; absent WORM controls; weak SIEM access controls
+Threat scenario: Attack logs tampered to conceal GNSS spoofing incident; full audit trail deleted post-attack
+
+--- INF-03-E | Infrastructure and Physical Layer ---
+Asset: UAS / Drone Hardware
+Attack types: Elevation of Privilege, Debug Interface Abuse
+Attack vectors: Physical access; exposed debug port; root shell on the flight computer
+Vulnerabilities: Exposed debug interfaces (UART/JTAG); no secure boot; default or absent credentials
+Threat scenario: An exposed debug interface gives root access on the flight computer.
+
+--- INF-01-D | Infrastructure and Physical Layer ---
+Asset: GNSS / Navigation Sources
+Attack types: Denial of Service, Jamming
+Attack vectors: Low-cost RF jammers; area-wide interference
+Vulnerabilities: No jamming detection; single-source GNSS dependency; no alternative positioning
+Threat scenario: Low-cost jammers remove GNSS positioning over an area, forcing fail-safe behaviour.
+
+--- DAT-01-I | Data and Information Layer ---
+Asset: Geo-Awareness Database
+Attack types: Information Disclosure, Unauthenticated API Access
+Attack vectors: Unauthenticated read of unpublished zones; query history retrieval
+Vulnerabilities: Insecure APIs; absent authentication on read endpoints; no data classification
+Threat scenario: The unsecured geo-awareness API returns unpublished zone data and query history to unauthenticated callers.
+
+--- INF-02-D | Infrastructure and Physical Layer ---
+Asset: Communication Networks (C2/VHF/CNS)
+Attack types: Denial of Service, Tampering, MITM
+Attack vectors: RF jamming, MITM, protocol abuse, C2 link flooding
+Vulnerabilities: Lack of encryption/authentication; legacy protocols; no C2 redundancy
+Threat scenario: C2 link jammed during BVLOS flight; drone enters fail-safe and crashes; MAVLink traffic intercepted
+
+--- INF-06-D | Infrastructure and Physical Layer ---
+Asset: Vertiports & Ground Facilities
+Attack types: Denial of Service, Access Control Disablement
+Attack vectors: Switching off access control or landing coordination; power cut to the facility
+Vulnerabilities: No fallback procedures; weak physical access controls; unsecured control terminals
+Threat scenario: Access control or landing coordination at a vertiport is switched off, or power to it is cut, closing the facility.
+
+--- SVC-05-S | Service Layer ---
+Asset: Geo-Awareness Service (GAS)
+Attack types: Feed Compromise, Spoofing
+Attack vectors: Compromised geo-awareness data feed; fake geofence boundary injection
+Vulnerabilities: Unverified data sources; absent feed authentication and integrity checks
+Threat scenario: Fake geofence data injected; controlled airspace boundary modified; UAS fly into restricted zone
+
+--- DAT-02-R | Data and Information Layer ---
+Asset: CIS / Single Source of Truth (SSOT)
+Attack types: Repudiation, Unattributable Writes
+Attack vectors: Denial of record creation or alteration by a service; unattributed shared writes
+Vulnerabilities: No per-writer signed identity; weak write auditing; shared service credentials
+Threat scenario: A service denies having written or altered a shared SSOT record; writes are not attributable to a signed identity.
+
+--- SVC-05-I | Service Layer ---
+Asset: Geo-Awareness Service (GAS)
+Attack types: Information Disclosure, API Data Leakage
+Attack vectors: Enumeration of zone definitions; inspection of operator queries; API response leakage
+Vulnerabilities: Over-verbose API responses; weak access control on unpublished zones; unprotected query logs
+Threat scenario: The geo-awareness service exposes unpublished zone definitions or operator queries through its API.
+
+--- SVC-02-T | Service Layer ---
+Asset: Traffic Information Service (TIS)
+Attack types: Telemetry Injection, Tampering
+Attack vectors: False telemetry injection; GNSS replay into tracking system
+Vulnerabilities: No telemetry input validation; absent anomaly detection; trusts GNSS blindly
+Threat scenario: Fake GPS position injected into tracking system; phantom aircraft appear; real conflicts go undetected
+
+--- DAT-01-T | Data and Information Layer ---
 Asset: Geo-Awareness Database
 Attack types: Tampering, API Injection
 Attack vectors: API data injection; malicious feed input; no-fly zone record deletion
 Vulnerabilities: Insecure APIs; no input validation; absent write-access controls
 Threat scenario: No-fly zone boundary removed via unsecured API; restricted airspace opened to UAS operations
 
---- GOV-03 | Governance and Strategic Layer ---
-Asset: Strategic Planning & Decision Systems
-Attack types: Information Disclosure, Espionage
-Attack vectors: Leaked risk assessment data; insider exfiltration; strategic document compromise
-Vulnerabilities: Insufficient access controls; weak document classification; insider threat vectors
-Threat scenario: Strategic U-Space deployment plan leaked; risk register and threat catalogue exfiltrated by adversary
+--- DAT-06-D | Data and Information Layer ---
+Asset: Database Server
+Attack types: Denial of Service, Resource Exhaustion, Ransomware
+Attack vectors: Connection or query exhaustion; table locking; ransomware encryption
+Vulnerabilities: No resource quotas; weak backup and recovery; absent DB hardening
+Threat scenario: Connection or query exhaustion, locking or ransomware makes the database server unavailable to all data-dependent services.
 
---- SVC-04 | Service Layer ---
-Asset: API Gateway (Service Layer)
-Attack types: Denial of Service, Rate Abuse
-Attack vectors: API endpoint flooding; DDoS; malformed request injection
-Vulnerabilities: No rate limiting; absent DDoS mitigation; single API gateway point of failure
-Threat scenario: API flood disrupts all U-Space services; flight authorisations unavailable for entire volume
-
---- SVC-05 | Service Layer ---
-Asset: Geo-Awareness Service (USSP)
-Attack types: Feed Compromise, Spoofing
-Attack vectors: Compromised geo-awareness data feed; fake geofence boundary injection
-Vulnerabilities: Unverified data sources; absent feed authentication and integrity checks
-Threat scenario: Fake geofence data injected; controlled airspace boundary modified; UAS fly into restricted zone
-
---- GOV-02 | Governance and Strategic Layer ---
-Asset: Regulatory Framework / Legal Instrument
-Attack types: Tampering, Policy Exploitation
-Attack vectors: Regulatory loophole exploitation; deliberate compliance ambiguity abuse
-Vulnerabilities: Outdated or ambiguous legislation; absent enforcement mechanisms; implementation gaps
-Threat scenario: Regulatory ambiguities exploited to operate USSP without required cybersecurity management system
+--- INF-05-S | Infrastructure and Physical Layer ---
+Asset: Sensors & Ground Stations
+Attack types: Spoofing, Tampering
+Attack vectors: Sensor signal injection; data link interference; IMU manipulation
+Vulnerabilities: No sensor fusion validation; lack of cross-sensor verification
+Threat scenario: Fake altitude broadcasts cause incorrect flight decisions; IMU manipulation causes crashes (Asghari et al.)

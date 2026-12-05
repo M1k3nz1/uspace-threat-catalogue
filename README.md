@@ -20,12 +20,14 @@ Contact: moizabdullahshah@gmail.com
 
 | File | What it is |
 |---|---|
-| `ratings.csv` | The 21 catalogue entries: layer, raw DREAD ratings (D, R, E, A, D2; scale 1-10), Safety Impact S (1-5), evidence confidence (Strong / Moderate / Weak / None) |
+| `ratings.csv` | The 21 lead catalogue entries (one lead threat per asset): layer, raw DREAD ratings (D, R, E, A, D2; scale 1-10), Safety Impact S (1-5), evidence confidence (Strong / Moderate / Weak / None) |
+| `ratings_52.csv` | All 52 threats (the 21 lead threats and 31 further ones): asset, STRIDE category, raw DREAD ratings, Safety Impact S, DREAD-S score and band |
 | `edges.csv` | The 45 propagation edges: source, target, mechanism (Integrity / trust, Availability, Oversight), basis, resolution rule |
 | `uspace_scoring_and_propagation.xlsx` | Workbook with three sheets: scoring (live Eq. 1 formula and severity bands), propagation edges, blast radius per asset |
 | `reproduce.py` | Recomputes scores, bands, graph structure, chains, cuts, adjusted severity and the sensitivity analysis, and checks 14 values reported in the paper |
 | `threat-model/` | The complete layered threat model: per-asset data for all 21 assets (`threat_model_all_assets.csv`), the complete one-page figure, the architecture figure, the INF-01 worked example, and the scripts that regenerate the figures. See its own README |
-| `llm-rater-study/` | Prompts, raw responses, extracted ratings, analysis scripts and tables of the LLM-rater study |
+| `llm-rater-study/` | The 52-threat LLM-rater study: seven models from three providers, three runs each (21 runs). Prompts, raw responses, extracted ratings, analysis scripts, figures and tables. See its own README |
+| `llm-rater-study-pilot-oct2026/` | Archived October 2026 pilot on the 21 lead threats; superseded by `llm-rater-study/` |
 | `LICENSE` | MIT license for the code |
 
 ## Quick start
@@ -88,8 +90,10 @@ exploit code and reports no vulnerability in a specific product.
 `v1.0.2`, with documentation and figure-label corrections only; the data, the scripts'
 results and all reported numbers are unchanged. Later changes are recorded as new versions.
 
+The 52-threat LLM-rater study was added after `v1.0.3`; it does not change any file or result of that release. Notes on the study: the OpenAI runs came from a free-account interface that did not show the model name; the Google runs used Google AI Studio; the Anthropic runs used high reasoning effort with web access on and memory off; and the 31 non-lead threats rest on weaker sources, with evidence inherited from the lead asset.
+
 ## License
 
-Code: MIT (see `LICENSE`). Data files (`ratings.csv`, `edges.csv`, the workbook, `threat-model/`, `llm-rater-study/`):
+Code: MIT (see `LICENSE`). Data files (`ratings.csv`, `ratings_52.csv`, `edges.csv`, the workbook, `threat-model/`, `llm-rater-study/`, `llm-rater-study-pilot-oct2026/`):
 Creative Commons Attribution 4.0 International (CC BY 4.0),
 https://creativecommons.org/licenses/by/4.0/
