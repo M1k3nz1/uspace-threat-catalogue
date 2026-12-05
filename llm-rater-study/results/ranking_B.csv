@@ -1,5 +1,5 @@
 rater,tau,bands,raised,top7,first,inf02rank,gov,maxband
-run 1,0.48,13,0,0.71,INF-01,5,1.00,High
-run 2,0.57,10,1,0.71,INF-01,4,1.00,Critical
-run 3,0.50,11,2,0.57,INF-01,3,1.00,Critical
-median of runs,0.50,11,1,0.71,INF-01,4,1.00,Critical
+run 1,0.51,24,3,0.60,SVC-04-D,5,0.50,Critical
+run 2,0.56,29,2,0.70,SVC-03-E,3,0.83,High
+run 3,0.60,30,2,0.50,INF-01-D,2,1.00,Critical
+median of runs,0.59,26,1,0.70,SVC-03-E,5,0.83,High

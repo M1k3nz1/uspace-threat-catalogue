@@ -15,7 +15,7 @@ The complete layered threat model of the paper: all 21 assets of the U-Space eco
 ## How to read the model
 
 1. **Asset.** The 21 assets are the nodes of the architecture (governance and strategic, service, data and information, infrastructure and physical layers). An arrow `a -> b` means that asset `b` relies on `a`, so a compromise of `a` can propagate to `b`.
-2. **STRIDE.** Each asset is evaluated against the six categories (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege); the model holds 51 assignments over the 21 assets.
+2. **STRIDE.** Each asset is evaluated against the six categories (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege); the model holds 52 assignments over the 21 assets.
 3. **PASTA.** Each candidate is refined into an attacker-centric scenario: attack vector, exploited weakness, affected parts, and operational consequence.
 4. **DREAD-S.** Five ratings (D, R, E, A, D2; 1-10) are normalized with `nu(x) = 1 + 4(x - 1)/9`, added to the Safety Impact `S` (1-5, calibrated to SORA SAIL and ARA), and divided by six. Bands: Minimal <= 1.8, Low <= 2.6, Medium <= 3.4, High <= 4.2, Critical > 4.2.
 5. **Propagation.** The cross-layer footprint of each entry feeds the propagation graph (`../edges.csv`).
