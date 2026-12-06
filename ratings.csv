@@ -1,7 +1,7 @@
 id,layer,asset,D,R,E,A,D2,S,evidence
 GOV-01,Governance,Competent Authority Systems,7,5,6,6,7,2,Weak
 GOV-02,Governance,Regulatory Framework / Legal Instrument,6,5,6,5,6,2,Moderate
-GOV-03,Governance,Strategic Planning & Decision Systems,7,5,6,6,7,2,None
+GOV-03,Governance,Strategic Planning & Decision Systems,7,5,6,6,7,2,Weak
 SVC-01,Service,Registration & Electronic ID (EID),8,7,8,8,7,3,Strong
 SVC-02,Service,Tracking & Monitoring Service,9,7,9,8,8,4,Weak
 SVC-03,Service,Flight Authorization / U-Plan Service,9,6,8,8,7,5,Weak
