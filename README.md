@@ -86,9 +86,9 @@ exploit code and reports no vulnerability in a specific product.
 
 ## Versions
 
-`v1.0.3` is the release cited in the manuscript submitted for review. It supersedes
+`v1.0.3` supersedes
 `v1.0.2`, with documentation and figure-label corrections only; the data, the scripts'
-results and all reported numbers are unchanged. Later changes are recorded as new versions.
+results and all reported numbers are unchanged. Later changes are recorded as new versions: `v1.1.0` added the 52-threat LLM-rater study; `v1.1.1` is the release cited in the manuscript submitted for review and corrects the evidence tier of GOV-03 from None to Weak (`ratings.csv`, `threat-model/threat_model_all_assets.csv` and the workbook), with no change to any score, band or other result.
 
 The 52-threat LLM-rater study was added after `v1.0.3`; it does not change any file or result of that release. Notes on the study: the OpenAI runs came from a free-account interface that did not show the model name; the Google runs used Google AI Studio; the Anthropic runs used high reasoning effort with web access on and memory off; and the 31 non-lead threats rest on weaker sources, with evidence inherited from the lead asset.
 
