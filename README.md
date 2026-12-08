@@ -1,8 +1,6 @@
 # U-Space Threat Catalogue: data and analysis code
 
-Open supporting material for the paper "A Layered Threat Model for U-Space:
-Architecture, Assets, and Cross-Layer Attack Propagation in Unmanned Traffic
-Management", submitted to IEEE Transactions on Dependable and Secure Computing
+Open supporting material for the paper "A Threat Model for U-space: Assets and Cross-Layer Threat Propagation", submitted to IEEE Transactions on Dependable and Secure Computing
 (TDSC).
 
 The repository contains the threat-catalogue ratings, the cross-layer propagation
